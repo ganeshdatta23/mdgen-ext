@@ -1,0 +1,84 @@
+{
+  "name": "ganeshdatta-mdgen",
+  "displayName": "MDGen",
+  "description": "Export a source code project into structured Markdown documentation. Built by Ganesh Datta for reliable local documentation generation.",
+  "version": "1.0.0",
+  "publisher": "GaneshDatta999",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ganeshdatta23/mdgen-ext.git"
+  },
+  "homepage": "https://github.com/ganeshdatta23/mdgen-ext",
+  "bugs": {
+    "url": "https://github.com/ganeshdatta23/mdgen-ext/issues"
+  },
+  "engines": { "vscode": "^1.85.0", "node": ">=18" },
+  "categories": ["Other"],
+  "keywords": ["markdown", "documentation", "export", "llm", "codebase"],
+  "icon": "resources/icon.png",
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      { "command": "projectToMarkdown.generate", "title": "Project To Markdown: Generate Documentation" },
+      { "command": "projectToMarkdown.generateFromExplorer", "title": "Generate Markdown" }
+    ],
+    "menus": {
+      "explorer/context": [
+        { "when": "explorerResourceIsFolder", "command": "projectToMarkdown.generateFromExplorer", "group": "7_modification" }
+      ]
+    },
+    "configuration": {
+      "title": "Project To Markdown",
+      "properties": {
+        "projectToMarkdown.maxFileSize":         { "type": "number",  "default": 5242880, "description": "Maximum file size in bytes to include (default 5 MB)." },
+        "projectToMarkdown.includeHidden":       { "type": "boolean", "default": false,   "description": "Include hidden files and folders (dot-files)." },
+        "projectToMarkdown.generateStats":       { "type": "boolean", "default": true,    "description": "Append statistics section at the end of the document." },
+        "projectToMarkdown.generateTree":        { "type": "boolean", "default": true,    "description": "Include the ASCII directory tree." },
+        "projectToMarkdown.ignorePatterns":      { "type": "array",   "default": [], "items": { "type": "string" }, "description": "Additional glob patterns to ignore." },
+        "projectToMarkdown.followSymlinks":      { "type": "boolean", "default": false,   "description": "Follow symbolic links during scan." },
+        "projectToMarkdown.maxFiles":            { "type": "number",  "default": 100000,  "description": "Hard cap on number of files to process." },
+        "projectToMarkdown.skipBinary":          { "type": "boolean", "default": true,    "description": "Skip files detected as binary." },
+        "projectToMarkdown.useGitignore":        { "type": "boolean", "default": true,    "description": "Parse .gitignore files in addition to built-in ignore rules." },
+        "projectToMarkdown.chunkSizeMb":         { "type": "number",  "default": 50,      "description": "Split output into multiple .md files when a chunk exceeds this size in MB. 0 disables chunking." },
+        "projectToMarkdown.includeHashes":       { "type": "boolean", "default": false,   "description": "Include a SHA-256 hash for every file." },
+        "projectToMarkdown.includeLineCounts":   { "type": "boolean", "default": true,    "description": "Include line counts per file." },
+        "projectToMarkdown.includeWordCounts":   { "type": "boolean", "default": false,   "description": "Include word counts per file." },
+        "projectToMarkdown.incremental":         { "type": "boolean", "default": false,   "description": "Reuse cached file contents when unchanged since last run." },
+        "projectToMarkdown.extractSymbols":      { "type": "boolean", "default": true,    "description": "Extract a lightweight symbol summary per source file." },
+        "projectToMarkdown.analyzeDependencies": { "type": "boolean", "default": true,    "description": "Summarize dependencies from manifest files." },
+        "projectToMarkdown.writeManifest":       { "type": "boolean", "default": true,    "description": "Write a sidecar <project>.manifest.json with file metadata." },
+        "projectToMarkdown.writeSummary":        { "type": "boolean", "default": true,    "description": "Write a sidecar <project>.summary.json with aggregate stats." },
+        "projectToMarkdown.writeSearchIndex":    { "type": "boolean", "default": false,   "description": "Write a sidecar <project>.index.json mapping symbols/files to chunks." }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.js --production",
+    "watch": "node esbuild.js --watch",
+    "compile": "tsc -p ./ --noEmit",
+    "lint": "eslint src test --ext .ts",
+    "pretest": "npm run compile && npm run build && tsc -p ./tsconfig.test.json",
+    "test": "node ./out-test/test/runTest.js",
+    "test:unit": "tsc -p ./tsconfig.test.json && mocha out-test/test/suite/*.test.js"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.11.0",
+    "@types/picomatch": "^2.3.3",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "@vscode/test-electron": "^2.3.9",
+    "esbuild": "^0.20.0",
+    "eslint": "^8.57.0",
+    "memfs": "^4.7.0",
+    "mocha": "^10.3.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "picomatch": "^4.0.2"
+  }
+}
